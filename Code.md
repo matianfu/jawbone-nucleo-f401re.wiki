@@ -34,3 +34,19 @@ PB13 (pin 34) is used as I2S2_CK and PB15 (pin 36) is used as I2S2_SD;
 On STM32F401CxU6 (Jawbone, 48pin UQFN48 package)
 
 PB13 is pin 26 and PB15 is pin 28 respectively.
+
+The pin usage should be updated accordingly and alternative function settings (AF5) are the same, referring to Table 9. Alternate function mapping in datasheet if you need solid confirmation.
+
+```C
+#define I2S2                            SPI2
+#define I2S2_CLK_ENABLE()               __SPI2_CLK_ENABLE()
+#define I2S2_SCK_PIN                    GPIO_PIN_13
+#define I2S2_SCK_GPIO_PORT              GPIOB
+#define I2S2_SCK_GPIO_CLK_ENABLE()      __GPIOB_CLK_ENABLE()
+#define I2S2_SCK_AF                     GPIO_AF5_SPI2
+
+#define I2S2_MOSI_PIN                   GPIO_PIN_15
+#define I2S2_MOSI_GPIO_PORT             GPIOB
+#define I2S2_MOSI_GPIO_CLK_ENABLE()     __GPIOB_CLK_ENABLE()
+#define I2S2_MOSI_AF                    GPIO_AF5_SPI2
+```
