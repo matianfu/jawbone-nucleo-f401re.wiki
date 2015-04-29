@@ -11,7 +11,7 @@ The mcu model of STM32F4Discovery board is STM32F407VGT6, where:
 
 V stands for 100pin, G for 1M flash, T for LQFP package and 6 for -40 to 85 degree temp range.
 
-According to code, I2S_CK is assigned to PB10 and I2S_DATA is assigned to PC3, respectively. 
+According to code, I2S_CK is assigned to PB10 (Pin 47) and I2S_SD is assigned to PC3 (Pin 18), respectively. 
 
 ```C
 #define I2S2                            SPI2
@@ -26,3 +26,11 @@ According to code, I2S_CK is assigned to PB10 and I2S_DATA is assigned to PC3, r
 #define I2S2_MOSI_GPIO_CLK_ENABLE()     __GPIOC_CLK_ENABLE()
 #define I2S2_MOSI_AF                    GPIO_AF5_SPI2
 ```
+
+On STM32F401RET6 (Nucleo)
+
+PB13 (pin 34) is used as I2S2_CK and PB15 (pin 36) is used as I2S2_SD;
+
+On STM32F401CxU6 (Jawbone, 48pin UQFN48 package)
+
+PB13 is pin 26 and PB15 is pin 28 respectively.
